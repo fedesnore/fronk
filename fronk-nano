@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+case ${1:-} in
+    head|node) ;;
+    -h|--help) echo "usage: ./fronk-nano head|node [options]"; exit 0 ;;
+    *) echo "usage: ./fronk-nano head|node [options]" >&2; exit 2 ;;
+esac
+root=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+case ${2:-} in
+    -h|--help) exec python3 "$root/tools/nano/link.py" "$1" --help ;;
+esac
+backend=cpu
+if [ "$1" = head ] && [ "$(uname -s)-$(uname -m)" = Darwin-arm64 ]; then
+    backend=metal
+    for option do
+        if [ "$option" = --mini ]; then backend=cpu; fi
+    done
+fi
+build="$root/build/nano/$backend"
+if [ ! -x "$build/fronk-nano" ]; then
+    "$root/tools/nano/build.sh" "$backend" "$build" >&2
+fi
+exec "$build/fronk-nano" "$@"

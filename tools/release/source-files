@@ -16,3 +16,6 @@ tools/profile_run.py
 tools/chat_trace.py
 tools/dense_ceiling.py
 tools/gsq-multicheck.c
+# Standalone Nano CLI sources only. Build outputs stay local.
+tools/nano
+fronk-nano

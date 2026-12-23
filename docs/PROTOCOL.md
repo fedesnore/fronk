@@ -48,6 +48,16 @@ cookies nor SHA-256 file checks are substitutes for that. Restrict access to
 trusted local machines. There is no SSH dependency, RDMA transport or peer-to-peer
 expert exchange between nodes.
 
+### Nano pairing
+
+The [Nano launcher](NANO.md#build-and-start) uses Fronk discovery on UDP
+7792 and ephemeral control and data ports. After authentication and path
+selection, `NANO` transfers the selected `LINK` to the launcher. Only the
+Nano build accepts this command. Both peers confirm the node identity,
+GGUF digest, ports and slice limit with the pairing secret and fresh
+nonces. The same link carries placement and large batches. Calls of up to
+16 rows use authenticated UDP. Neither transport encrypts the data.
+
 ## Control plane
 
 `node.c` implements bounded RESP2 parsing and command dispatch. RESP is a

@@ -10,6 +10,10 @@ the existing installer manager. Read [NETWORK.md](../NETWORK.md),
 [INSTALL.md](../INSTALL.md), [MODEL.md](../MODEL.md) and
 [PROTOCOL.md](../PROTOCOL.md). Do not create another installer or discovery system.
 
+For [Nano](../NANO.md#build-and-start), use the Nano launcher on the head
+and each node. It uses Fronk discovery on UDP 7792 and a separate pairing
+code. The installer instructions below apply to Qwen.
+
 ## Establish the physical facts
 
 Inspect accessible machines using read-only tools. For machines you cannot

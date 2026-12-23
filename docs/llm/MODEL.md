@@ -51,3 +51,15 @@ Changing dimensions, quantization or model revision requires coordinated
 extractor, manifest, dense-adapter and backend work, numerical evidence and a
 real complete generation. Never weaken a check to accept mismatched weights.
 Report whether data was downloaded, pre-existing, freshly transferred or reused.
+
+## Mistral 5 Nano
+
+Use the [Nano build guide](../NANO.md#build-and-start) on the Mistral branch.
+Keep Qwen and GSQ models, state and manifests separate. Verify the GGUF
+on each host. Check that the assignment from `tools/nano/placement.py`
+covers all 128 slices once. Use `--compare` for token and byte parity.
+The paired Metal head caches whole experts by default.
+Check `frcache` with `--timings`. Use a prompt longer than four tokens
+to populate the cache and `--no-expert-cache` for a control.
+Use `./fronk-nano head` and `./fronk-nano node` with the Fronk pairing code.
+Keep the [measured run](../NANO.md#measured-speed) separate from new tests.

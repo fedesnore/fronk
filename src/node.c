@@ -878,6 +878,16 @@ static int process(node *s, client *c) {
             resp_error(&out,"ERR Protocol error or request exceeds limit");
             c->closing=1; c->in_len=0;
         } else {
+#ifdef FR_NANO_PAIR
+            /* Transfer a clean, authenticated LINK to the Nano launcher.
+             * Disconnect drops only the event loop's copy of the socket. */
+            if (n==6 && !memcmp(c->input,"NANO\r\n",6)) {
+                if (c->auth.authenticated && c->link_session && !c->out_len &&
+                    c->in_len==6 && !c->eof && !s->session_owner)
+                    (void)nano_pass_link(c->fd,s->id,s->config->name);
+                return -1;
+            }
+#endif
             dispatch(s,c,values,&out);
             c->in_len-=(size_t)n; memmove(c->input,c->input+n,c->in_len);
             secure_clear(c->input+c->in_len,(size_t)n);

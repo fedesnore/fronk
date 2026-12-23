@@ -22,6 +22,10 @@ Use read-only INFO/HW observations before intervention. Do not issue LINK or
 SESSION commands against a live owned session as a diagnostic shortcut. Do not
 print pairing secrets or expose local services to the Internet.
 
+For [Nano](../PROTOCOL.md#nano-pairing), test the authenticated link handoff
+with `tools/nano/check.py`. Check rejection before assignment, saved pairing,
+node count and token parity. Keep the regular Fronk wire tests separate.
+
 ## Existing work to preserve
 
 - Persistent connected UDP sends; preallocated buffers; persistent RX/compute
